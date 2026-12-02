@@ -1,0 +1,385 @@
+/* Institutional Icon & Motion System — GPU-composited (transform & opacity only) */
+
+:root {
+  --ease-institutional: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-hover: 260ms;
+  --dur-entrance: 500ms;
+}
+
+/* Scroll-into-view entrance: never hide elements at opacity: 0 by default */
+.anim-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--dur-entrance) var(--ease-institutional),
+    transform var(--dur-entrance) var(--ease-institutional);
+}
+
+@keyframes subtle-rise {
+  from {
+    opacity: 0.92;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-reveal.is-visible {
+  animation: subtle-rise var(--dur-entrance) var(--ease-institutional) 1 both;
+}
+
+/* Logo shine sweep on hover */
+.logo-shine-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-shine-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(197, 154, 69, 0.35) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 650ms var(--ease-institutional);
+  pointer-events: none;
+}
+
+.group:hover .logo-shine-wrap::after,
+.group:active .logo-shine-wrap::after {
+  transform: translateX(120%);
+}
+
+/* Certified chip one-time shimmer on scroll-in */
+.chip-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.chip-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.chip-shimmer.is-visible::after {
+  animation: shimmer-once 900ms var(--ease-institutional) 200ms 1 forwards;
+}
+
+@keyframes shimmer-once {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* Slow looping pulse ring for verified badge, play button, and WhatsApp */
+@keyframes champagne-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.pulse-ring-loop {
+  animation: champagne-pulse-ring 2.6s var(--ease-institutional) infinite;
+}
+
+/* Phone ring two quick 5° rotations on hover/tap */
+@keyframes phone-ring {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+  75% {
+    transform: rotate(-5deg);
+  }
+}
+
+.group:hover .icon-ring,
+.group:active .icon-ring,
+.icon-trigger:hover .icon-ring,
+.icon-trigger:active .icon-ring {
+  animation: phone-ring 340ms var(--ease-institutional) 1;
+}
+
+/* Calendar page flip */
+.icon-flip {
+  transition: transform var(--dur-hover) var(--ease-institutional);
+  transform-origin: top center;
+}
+
+.group:hover .icon-flip,
+.group:active .icon-flip,
+.icon-trigger:hover .icon-flip,
+.icon-trigger:active .icon-flip {
+  transform: perspective(180px) rotateX(-24deg) translateY(-1px);
+}
+
+/* Gavel tap downward (-15deg to 0deg) */
+@keyframes gavel-tap {
+  0% {
+    transform: rotate(-15deg);
+  }
+  55% {
+    transform: rotate(4deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.group:hover .icon-gavel,
+.group:active .icon-gavel,
+.icon-trigger:hover .icon-gavel,
+.icon-trigger:active .icon-gavel {
+  transform-origin: bottom right;
+  animation: gavel-tap 320ms var(--ease-institutional) 1;
+}
+
+/* Roof lift for home_work */
+@keyframes roof-lift {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.group:hover .icon-roof,
+.group:active .icon-roof,
+.icon-trigger:hover .icon-roof,
+.icon-trigger:active .icon-roof {
+  animation: roof-lift 300ms var(--ease-institutional) 1;
+}
+
+/* Coin Y-axis 360 spin */
+.icon-coin {
+  transition: transform 420ms var(--ease-institutional);
+}
+
+.group:hover .icon-coin,
+.group:active .icon-coin,
+.icon-trigger:hover .icon-coin,
+.icon-trigger:active .icon-coin {
+  transform: perspective(200px) rotateY(360deg);
+}
+
+/* Arrow slide right 6px */
+.icon-slide-right {
+  transition: transform var(--dur-hover) var(--ease-institutional);
+}
+
+.group:hover .icon-slide-right,
+.group:active .icon-slide-right,
+.icon-trigger:hover .icon-slide-right,
+.icon-trigger:active .icon-slide-right {
+  transform: translateX(6px);
+}
+
+/* Arrow diagonal (NE) on guide cards */
+.icon-slide-diag {
+  transition: transform var(--dur-hover) var(--ease-institutional);
+}
+
+.group:hover .icon-slide-diag,
+.group:active .icon-slide-diag {
+  transform: translate(4px, -4px);
+}
+
+/* Lift 2px + scale 1.1 */
+.icon-lift {
+  transition: transform var(--dur-hover) var(--ease-institutional);
+}
+
+.group:hover .icon-lift,
+.group:active .icon-lift,
+.icon-trigger:hover .icon-lift,
+.icon-trigger:active .icon-lift {
+  transform: translateY(-2px) scale(1.1);
+}
+
+/* Gentle pop for WhatsApp / office details */
+.icon-pop {
+  transition: transform var(--dur-hover) var(--ease-institutional);
+}
+
+.group:hover .icon-pop,
+.group:active .icon-pop,
+.icon-trigger:hover .icon-pop,
+.icon-trigger:active .icon-pop {
+  transform: scale(1.12);
+}
+
+/* CTA Calendar bounce */
+@keyframes cta-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-4px);
+  }
+}
+
+.group:hover .icon-bounce,
+.group:active .icon-bounce {
+  animation: cta-bounce 320ms var(--ease-institutional) 1;
+}
+
+/* Pin drop 4px and settle on scroll-in */
+@keyframes pin-drop {
+  0% {
+    opacity: 0.7;
+    transform: translateY(-6px);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.is-visible .icon-pin-drop {
+  animation: pin-drop 500ms var(--ease-institutional) 1 forwards;
+}
+
+/* Clock hand rotate once on scroll-in */
+@keyframes clock-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.is-visible .icon-clock-hand {
+  transform-origin: 12px 12px;
+  animation: clock-rotate 600ms var(--ease-institutional) 120ms 1;
+}
+
+/* Shield one-time champagne glow pulse */
+@keyframes shield-glow {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.group:hover .icon-shield-glow,
+.is-visible .icon-shield-once {
+  animation: shield-glow 350ms var(--ease-institutional) 1;
+}
+
+/* Stroke-dashoffset check draw */
+.check-draw-path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 450ms var(--ease-institutional);
+}
+
+.is-visible .check-draw-path,
+.group:hover .check-draw-hover,
+.group:active .check-draw-hover {
+  stroke-dashoffset: 0;
+}
+
+/* Building windows sequential light-up */
+.bldg-win {
+  opacity: 0.55;
+  transition: opacity 220ms var(--ease-institutional), transform 220ms var(--ease-institutional);
+}
+
+.group:hover .bldg-win-1,
+.group:active .bldg-win-1 {
+  opacity: 1;
+  transition-delay: 0ms;
+}
+
+.group:hover .bldg-win-2,
+.group:active .bldg-win-2 {
+  opacity: 1;
+  transition-delay: 60ms;
+}
+
+.group:hover .bldg-win-3,
+.group:active .bldg-win-3 {
+  opacity: 1;
+  transition-delay: 120ms;
+}
+
+.group:hover .bldg-win-4,
+.group:active .bldg-win-4 {
+  opacity: 1;
+  transition-delay: 180ms;
+}
+
+/* Star sequential fill-in on scroll/load */
+.star-seq {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 320ms var(--ease-institutional),
+    transform 320ms var(--ease-institutional);
+}
+
+/* Reduced motion: disable loops and motion, keep simple fades */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
+  }
+
+  .pulse-ring-loop {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .anim-reveal {
+    transform: none !important;
+  }
+}

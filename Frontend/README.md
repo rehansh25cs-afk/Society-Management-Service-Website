@@ -1,16 +1,30 @@
-# React + Vite
+# Puranik & Associates — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Responsive React (Vite + Tailwind CSS) frontend for **Puranik & Associates | Housing Society Advisory & Legal Governance**.
 
-Currently, two official plugins are available:
+## Prerequisites
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 18+ and npm
 
-## React Compiler
+## Install & Run
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+## Production Build
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run build
+npm run preview
+```
+
+## Project Structure
+
+- `src/components/` — Modular UI sections (`Navbar`, `Hero`, `VerificationLedger`, `SocietyTypes`, `Dilemmas`, `ServicesGrid`, `SocietiesServed`, `Hubs`, `KnowledgeCenter`, `NewsDesk`, `CTABanner`, `Footer`, `AnimatedIcon`, `FloatingWhatsApp`)
+- `src/data/` — Structured data arrays (`services.js`, `societies.js`, `hubs.js`, `news.js`, `dilemmas.js`)
+- `src/hooks/` — `useInView`, `useReducedMotion`, `useCountUp`
+- `src/pages/` — `Home.jsx` and lazy-loaded `PlaceholderPage.jsx`
+- `src/styles/` — `index.css` and `animations.css`
