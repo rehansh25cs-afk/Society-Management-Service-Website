@@ -35,6 +35,13 @@ export default function NewsDesk() {
           </div>
         ))}
 
+        <Link
+          to="/news"
+          className="inline-flex items-center self-start min-h-[44px] font-label-lg text-label-lg text-secondary underline underline-offset-4 hover:text-primary"
+        >
+          View all news
+        </Link>
+
         {/* YouTube Desk Interactive Card */}
         <Link
           to={videoPortalData.href}

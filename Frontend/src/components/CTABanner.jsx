@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { useInView } from '../hooks/useInView';
 import AnimatedIcon from './AnimatedIcon';
 
@@ -31,13 +32,13 @@ export default function CTABanner() {
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-space-md pt-space-xs">
-          <a
-            href="tel:+919324114939"
+          <Link
+            to="/book-appointment"
             className="group inline-flex items-center justify-center gap-2 bg-secondary hover:bg-secondary-container hover:text-on-secondary-fixed text-on-secondary px-space-lg py-3.5 rounded-[8px] font-label-lg text-label-lg shadow-lg transition-all duration-200 min-h-[44px]"
           >
             <AnimatedIcon name="calendar_today" animation="bounce" size={20} />
             <span>Book Free Society Consultation</span>
-          </a>
+          </Link>
 
           <a
             href="https://wa.me/919324114939"

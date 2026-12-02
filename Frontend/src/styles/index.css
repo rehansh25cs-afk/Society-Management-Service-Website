@@ -27,13 +27,18 @@
   body {
     margin: 0;
     padding: 0;
-    overflow-x: hidden;
     background-color: #faf9f4;
     color: #1b1c19;
   }
 
   body {
     overscroll-behavior-y: none;
+  }
+
+  html:has(#mobile-nav-drawer) {
+    @variant max-xl {
+      overflow: hidden;
+    }
   }
 
   /* Visible 2px champagne focus ring for keyboard navigation */

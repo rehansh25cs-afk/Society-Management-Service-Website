@@ -3,13 +3,18 @@ import { Outlet, RouterProvider, createBrowserRouter } from 'react-router';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import Footer from './components/Footer';
 import Navbar from './components/Navbar';
-import Home from './pages/Home';
+import Home from './Pages/Home';
 
-const PlaceholderPage = lazy(() => import('./pages/PlaceholderPage'));
+const Blog = lazy(() => import('./Pages/Blog'));
+const BookAppointment = lazy(() => import('./Pages/BookAppointment'));
+const Careers = lazy(() => import('./Pages/Careers'));
+const Contact = lazy(() => import('./Pages/Contact'));
+const News = lazy(() => import('./Pages/News'));
+const PlaceholderPage = lazy(() => import('./Pages/PlaceholderPage'));
 
 function Layout() {
   return (
-    <div className="min-h-screen flex flex-col bg-surface text-on-surface overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-surface text-on-surface overflow-x-clip">
       <Navbar />
       <main className="w-full pt-20 flex-1">
         <Suspense
@@ -37,12 +42,12 @@ const router = createBrowserRouter([
       { path: '/services', element: <PlaceholderPage title="Specialist Society Services" /> },
       { path: '/societies', element: <PlaceholderPage title="Societies We Serve" /> },
       { path: '/knowledge', element: <PlaceholderPage title="CHS Knowledge Center" /> },
-      { path: '/blog', element: <PlaceholderPage title="Advisory Blog & Commentary" /> },
-      { path: '/news', element: <PlaceholderPage title="Maharashtra CHS News Desk" /> },
+      { path: '/blog/:slug?', element: <Blog /> },
+      { path: '/news/:slug?', element: <News /> },
       { path: '/videos', element: <PlaceholderPage title="Legal Masterclass Videos" /> },
-      { path: '/careers', element: <PlaceholderPage title="Careers at Puranik & Associates" /> },
-      { path: '/contact', element: <PlaceholderPage title="Contact Our Advisory Desk" /> },
-      { path: '/book-appointment', element: <PlaceholderPage title="Book an Executive Consultation" /> },
+      { path: '/careers', element: <Careers /> },
+      { path: '/contact', element: <Contact /> },
+      { path: '/book-appointment', element: <BookAppointment /> },
       { path: '/privacy-policy', element: <PlaceholderPage title="Privacy Policy" /> },
       { path: '/terms-of-service', element: <PlaceholderPage title="Terms of Service" /> },
       { path: '/statutory-disclaimer', element: <PlaceholderPage title="Statutory Disclaimer" /> },
