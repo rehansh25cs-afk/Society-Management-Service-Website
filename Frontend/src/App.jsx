@@ -5,12 +5,16 @@ import Footer from './components/Footer';
 import Navbar from './components/Navbar';
 import Home from './Pages/Home';
 
+const About = lazy(() => import('./Pages/About'));
 const Blog = lazy(() => import('./Pages/Blog'));
 const BookAppointment = lazy(() => import('./Pages/BookAppointment'));
 const Careers = lazy(() => import('./Pages/Careers'));
 const Contact = lazy(() => import('./Pages/Contact'));
+const Knowledge = lazy(() => import('./Pages/Knowledge'));
 const News = lazy(() => import('./Pages/News'));
 const PlaceholderPage = lazy(() => import('./Pages/PlaceholderPage'));
+const Services = lazy(() => import('./Pages/Services'));
+const Societies = lazy(() => import('./Pages/Societies'));
 
 function Layout() {
   return (
@@ -38,10 +42,10 @@ const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { path: '/', element: <Home /> },
-      { path: '/about', element: <PlaceholderPage title="About Puranik & Associates" /> },
-      { path: '/services', element: <PlaceholderPage title="Specialist Society Services" /> },
-      { path: '/societies', element: <PlaceholderPage title="Societies We Serve" /> },
-      { path: '/knowledge', element: <PlaceholderPage title="CHS Knowledge Center" /> },
+      { path: '/about', element: <About /> },
+      { path: '/services', element: <Services /> },
+      { path: '/societies', element: <Societies /> },
+      { path: '/knowledge', element: <Knowledge /> },
       { path: '/blog/:slug?', element: <Blog /> },
       { path: '/news/:slug?', element: <News /> },
       { path: '/videos', element: <PlaceholderPage title="Legal Masterclass Videos" /> },

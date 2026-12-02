@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { societiesServedData, testimonialData } from '../data/societies';
 import { useInView } from '../hooks/useInView';
 import AnimatedIcon from './AnimatedIcon';
@@ -20,13 +21,13 @@ export default function SocietiesServed() {
               Societies We Proudly Serve
             </h2>
           </div>
-          <a
-            href="#assessment"
+          <Link
+            to="/societies"
             className="group inline-flex items-center gap-1 text-secondary font-label-lg text-label-lg hover:underline shrink-0 min-h-[44px]"
           >
-            <span>View All 25+ Active Societies</span>
+            <span>See who we work with</span>
             <AnimatedIcon name="arrow_forward" animation="slide" size={18} />
-          </a>
+          </Link>
         </div>
 
         {/* 8 Trusted Society Badges (4 cols desktop, 2 cols mobile/tablet) */}

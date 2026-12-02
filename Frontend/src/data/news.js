@@ -1,27 +1,45 @@
 export const knowledgeGuidesData = [
   {
     id: 'agm-guide',
-    category: 'Statutory Procedure',
-    title: 'Mastering the Annual General Meeting (AGM) Under Maharashtra Law',
+    label: 'Annual general meetings',
+    category: 'Meetings',
+    title: 'Prepare for your annual general meeting',
     summary:
-      'Step-by-step checklist from 14-day notice issuance, quorum calculations, to resolution drafting and registrar intimation.',
-    href: '/knowledge',
+      'Get the agenda, accounts, and meeting records in order so members can review the business before they vote.',
+    checklist: [
+      'List the decisions the general body needs to make and attach the relevant accounts, reports, or proposals to each agenda item.',
+      'Check your society’s applicable notice, quorum, and voting requirements before sending the agenda to members.',
+      'Prepare an attendance register and capture each resolution, its outcome, and who will follow up.',
+    ],
+    articleSlug: 'prepare-for-your-housing-society-agm',
   },
   {
     id: 'maintenance-calculation',
-    category: 'Financial Transparency',
-    title: 'The Right Way to Calculate Monthly Maintenance Charges',
+    label: 'Maintenance bills',
+    category: 'Accounts',
+    title: 'Make monthly maintenance bills easier to understand',
     summary:
-      'Why flat-rate vs. square-footage billing often leads to litigations and how model bye-law clause 67 mandates cost-splitting.',
-    href: '/knowledge',
+      'Show residents what each charge covers, how last month’s balance was carried forward, and when payment is due.',
+    checklist: [
+      'Give each charge a clear label and match it to the applicable bye-laws and approved schedule.',
+      'Show current charges, previous balances, payments, and adjustments on separate lines.',
+      'Reconcile bills with the ledger and tell residents where to send questions about a charge or payment.',
+    ],
+    articleSlug: 'make-maintenance-bills-easier-to-read',
   },
   {
     id: 'committee-burnout',
-    category: 'Leadership & Well-being',
-    title: 'Solving Committee Burnout: Outsourcing Non-Statutory Work',
+    label: 'Committee workload',
+    category: 'Administration',
+    title: 'Share the committee workload',
     summary:
-      'How honorary secretaries and chairpersons can legally delegate clerical, audit, and recovery tasks while retaining complete supervisory control.',
-    href: '/knowledge',
+      'Write down recurring responsibilities so billing, notices, and records stay on track when volunteers rotate.',
+    checklist: [
+      'Keep a shared calendar for recurring work and assign a named owner and backup for each task.',
+      'Agree who prepares each item, who reviews it, and where to file the approved version.',
+      'Keep an open-items list with current status, deadlines, and next steps for the incoming committee.',
+    ],
+    articleSlug: 'plan-a-committee-handover',
   },
 ];
 

@@ -13,7 +13,7 @@ export default function KnowledgeCenter() {
           Practical CHS Management Guides
         </h2>
         <p className="font-body-md text-body-md text-on-surface-variant break-words">
-          Handbooks and legal commentary authored by our senior advisory counsel for committee trustees.
+          Checklists for housing society committees covering meetings, maintenance bills, and committee handovers.
         </p>
       </div>
 
@@ -21,7 +21,7 @@ export default function KnowledgeCenter() {
         {knowledgeGuidesData.map((guide) => (
           <Link
             key={guide.id}
-            to={guide.href}
+            to={`/knowledge#${guide.id}`}
             className="bg-surface p-space-md rounded-[12px] shadow-sm hover:shadow-md transition-shadow group flex items-start justify-between gap-space-md border border-outline-variant/20 min-w-0"
           >
             <div className="flex flex-col gap-1 min-w-0">

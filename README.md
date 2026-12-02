@@ -4,7 +4,8 @@ A public website for Puranik & Associates, a housing society advisory firm servi
 
 ## What the portal offers
 
-- An overview of society registration, legal compliance, accounting and statutory audits, AGM and SGM support, records digitization, and deemed conveyance.
+- Details on society registration, legal compliance, accounting and statutory audits, AGM and SGM support, records digitization, and deemed conveyance.
+- Dedicated pages about the firm, the societies it serves, and practical guides for managing committees.
 - Searchable, filterable blog and news listings with individual articles.
 - Careers information and office contact options by phone, email, and WhatsApp.
 - A consultation request form that prepares a WhatsApp message with the visitor's preferred date and time in IST. The visitor sends the message in WhatsApp, and the advisory team confirms the appointment separately.
@@ -39,10 +40,10 @@ The build is generated in `Frontend/dist/`. To deploy it on a static host, confi
 | --- | --- |
 | [`Frontend/`](Frontend/) | React application built with Vite, React Router, and Tailwind CSS. |
 | [`Frontend/src/App.jsx`](Frontend/src/App.jsx) | Site navigation routes and shared layout. |
-| [`Frontend/src/Pages/`](Frontend/src/Pages/) | Home, blog, news, careers, contact, appointment, and placeholder pages. |
+| [`Frontend/src/Pages/`](Frontend/src/Pages/) | Page components for services, societies, guides, editorial content, and consultation requests. |
 | [`Frontend/src/components/`](Frontend/src/components/) | Reusable UI, including the appointment form and article listings. |
 | [`Frontend/src/data/`](Frontend/src/data/) | Site content and configuration, including services, articles, contact details, and consultation topics. |
 | [`Frontend/src/styles/`](Frontend/src/styles/) | Global styling and animations. |
 | [`Backend/`](Backend/) | Dependency setup for Express and Mongoose. The application server and API are pending. |
 
-Dedicated pages for About, Services, Societies, Knowledge Center, Videos, and the policy pages are placeholders. The home page already provides an overview of services and the societies the firm serves.
+Videos and policy pages are placeholders.

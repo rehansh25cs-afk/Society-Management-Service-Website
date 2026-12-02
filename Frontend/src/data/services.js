@@ -13,6 +13,11 @@ export const servicesData = [
     title: 'Society Registration & Setup',
     description:
       'Full statutory assistance from promoter handover, builder documentation review, to registration with the Deputy Registrar.',
+    support: [
+      'Review builder and promoter handover records.',
+      'Organize documents required for the registration application.',
+      'Set up the society’s initial registers and records.',
+    ],
     ctaLabel: 'Schedule Initial Case Review',
     href: 'tel:+919324114939',
     image: registrationImg,
@@ -26,6 +31,11 @@ export const servicesData = [
     title: 'Legal Advisory & MCS Act Compliance',
     description:
       'Resolution drafting, Section 101 recovery warrants, Model Bye-laws adoption, and legal representation at cooperative court forums.',
+    support: [
+      'Draft resolutions and review the society’s bye-laws.',
+      'Organize records for outstanding dues and recovery matters.',
+      'Prepare documents for registrar or cooperative court proceedings.',
+    ],
     ctaLabel: 'Consult Legal Counsel',
     href: 'tel:+919324114939',
     image: legalImg,
@@ -39,6 +49,11 @@ export const servicesData = [
     title: 'Accounting & Statutory Audit',
     description:
       'Automated maintenance billings, GST returns, TDS compliance, and coordination with authorized cooperative auditors.',
+    support: [
+      'Prepare maintenance bills and reconcile collections.',
+      'Organize accounts, vouchers, and supporting tax records.',
+      'Coordinate with the society’s authorized auditor.',
+    ],
     ctaLabel: 'Review Audit Framework',
     href: 'tel:+919324114939',
     image: accountingImg,
@@ -52,6 +67,11 @@ export const servicesData = [
     title: 'AGM & SGM Execution',
     description:
       'Flawless notice issuance, agenda framing, voting ledger compilation, and accurate minuting strictly compliant with Rule 63.',
+    support: [
+      'Prepare meeting notices, agendas, and member papers.',
+      'Organize attendance and voting records.',
+      'Document decisions in minutes and resolutions.',
+    ],
     ctaLabel: 'Streamline Your AGM',
     href: 'tel:+919324114939',
     image: agmImg,
@@ -65,6 +85,11 @@ export const servicesData = [
     title: 'Administrative & Record Digitization',
     description:
       'Physical I-Form, J-Form, Share Certificate registers, and historical society archives migrated to verifiable digital databases.',
+    support: [
+      'Inventory membership registers, share certificates, and archives.',
+      'Digitize paper files and organize them by record type.',
+      'Document where records are kept for future committee handovers.',
+    ],
     ctaLabel: 'Digitize Society Records',
     href: 'tel:+919324114939',
     image: digitizationImg,
@@ -78,6 +103,11 @@ export const servicesData = [
     title: 'Deemed Conveyance Execution',
     description:
       'Securing clean land title conveyance from reluctant developers through direct hearings before the Competent Authority.',
+    support: [
+      'Review the society’s property and builder handover records.',
+      'Identify missing documents and assemble the filing.',
+      'Support the committee during hearings and follow-up.',
+    ],
     ctaLabel: 'Initiate Conveyance Desk',
     href: 'tel:+919324114939',
     image: conveyanceImg,
