@@ -364,6 +364,30 @@
     transform 320ms var(--ease-institutional);
 }
 
+/* Sliding champagne underline for footer links */
+.footer-link-text {
+  position: relative;
+  display: inline-block;
+}
+
+.footer-link-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: #C59A45;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-hover) var(--ease-institutional);
+}
+
+.group:hover .footer-link-text::after,
+.group:focus-visible .footer-link-text::after {
+  transform: scaleX(1);
+}
+
 /* Reduced motion: disable loops and motion, keep simple fades */
 @media (prefers-reduced-motion: reduce) {
   *,

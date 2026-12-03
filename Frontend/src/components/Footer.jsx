@@ -1,191 +1,342 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import logoImg from '../assets/images/logo.svg';
+import { useInView } from '../hooks/useInView';
 import AnimatedIcon from './AnimatedIcon';
 import SafeImage from './SafeImage';
 
+const quickLinks = [
+  { label: 'Home', to: '/' },
+  { label: 'About Us', to: '/about' },
+  { label: 'Services', to: '/services' },
+  { label: 'Societies', to: '/societies' },
+  { label: 'Knowledge Centre', to: '/knowledge' },
+  { label: 'Videos', to: '/videos' },
+  { label: 'Contact', to: '/contact' },
+  { label: 'Book Appointment', to: '/book-appointment', highlight: true },
+];
+
+const trustBadges = [
+  'MCS Act 1960 Specialists',
+  '25+ Societies',
+  '4.9★ Google Rated',
+];
+
+const hubChips = ['Thane', 'Mumbai', 'Navi Mumbai'];
+
 export default function Footer() {
+  const [footerRef, isInView] = useInView({ threshold: 0.08 });
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowBackToTop(window.scrollY > 360);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+  };
+
   return (
-    <footer className="w-full bg-surface-container-low border-t border-outline-variant/40 pt-space-xl pb-24 md:pb-space-lg">
-      <div className="max-w-[1360px] mx-auto px-gutter-mobile sm:px-gutter">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-xl pb-space-xl border-b border-outline-variant/30">
-          {/* Column 1: Brand & Social */}
-          <div className="flex flex-col gap-space-md min-w-0">
-            <Link to="/" className="flex items-center gap-space-sm group w-fit">
-              <div className="logo-shine-wrap rounded-[8px] p-0.5 shrink-0 w-9 h-9 flex items-center justify-center">
-                <SafeImage
-                  src={logoImg}
-                  alt="Puranik & Associates Logo"
-                  width={32}
-                  height={32}
-                  fit="contain"
-                  loading="lazy"
-                  className="h-8 w-8"
-                />
-              </div>
-              <span className="font-headline-sm text-headline-sm text-primary">
-                Puranik &amp; Associates
+    <>
+      <footer
+        ref={footerRef}
+        className="relative w-full bg-[#083334] text-[#f5f4ef] border-t-[3px] border-[#C59A45] pt-space-lg pb-24 md:pb-space-lg overflow-hidden"
+      >
+        {/* Subtle champagne gradient glow in top corner */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(circle at top right, rgba(197, 154, 69, 0.16), transparent 52%)',
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 max-w-[1360px] mx-auto px-gutter-mobile sm:px-gutter">
+          {/* Pre-footer CTA Strip (rounded 16px) */}
+          <div className="rounded-[16px] bg-[#faf9f4]/[0.07] border border-[#C59A45]/35 px-space-md py-space-md sm:px-space-lg mb-space-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+            <div className="flex flex-col gap-0.5 min-w-0">
+              <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#fdcd73] font-semibold">
+                Immediate Advisory Desk
               </span>
-            </Link>
-
-            <p className="font-body-md text-body-md text-on-surface-variant break-words">
-              Premier legal governance, statutory compliance, deemed conveyance, and administrative advisory tailored for cooperative housing societies.
-            </p>
-
-            <div className="flex items-center gap-space-sm pt-space-xs">
+              <p className="font-headline-sm text-headline-sm text-[#faf9f4] font-bold break-words">
+                Need expert society guidance?
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-space-sm w-full md:w-auto">
+              <Link
+                to="/book-appointment"
+                className="group inline-flex items-center justify-center gap-2 bg-[#C59A45] hover:bg-[#fdcd73] text-[#083334] font-label-lg text-label-lg px-space-md py-2.5 rounded-[8px] min-h-[44px] transition-colors flex-1 sm:flex-initial whitespace-nowrap"
+              >
+                <AnimatedIcon name="calendar_month" animation="flip" size={18} />
+                <span>Book Free Consultation</span>
+              </Link>
               <a
                 href="https://wa.me/919324114939"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                className="w-11 h-11 rounded-full bg-surface-container-highest flex items-center justify-center text-primary hover:bg-champagne hover:text-on-primary hover:-translate-y-[3px] hover:scale-110 transition-all duration-250"
+                className="group inline-flex items-center justify-center gap-2 bg-[#faf9f4]/10 hover:bg-[#faf9f4]/20 text-[#faf9f4] border border-[#C59A45]/45 font-label-lg text-label-lg px-space-md py-2.5 rounded-[8px] min-h-[44px] transition-colors flex-1 sm:flex-initial whitespace-nowrap"
               >
-                <AnimatedIcon name="chat" animation="pop" size={20} />
-              </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube Channel"
-                className="w-11 h-11 rounded-full bg-surface-container-highest flex items-center justify-center text-primary hover:bg-champagne hover:text-on-primary hover:-translate-y-[3px] hover:scale-110 transition-all duration-250"
-              >
-                <AnimatedIcon name="smart_display" animation="pop" size={20} />
-              </a>
-              <a
-                href="mailto:enquiry@puranikassociates.com"
-                aria-label="Email Address"
-                className="w-11 h-11 rounded-full bg-surface-container-highest flex items-center justify-center text-primary hover:bg-champagne hover:text-on-primary hover:-translate-y-[3px] hover:scale-110 transition-all duration-250"
-              >
-                <AnimatedIcon name="mail" animation="pop" size={20} />
+                <AnimatedIcon name="chat" animation="pop" size={18} className="text-[#fdcd73]" />
+                <span>WhatsApp</span>
               </a>
             </div>
           </div>
 
-          {/* Column 2: Quick Links */}
-          <div className="flex flex-col gap-space-sm min-w-0">
-            <h3 className="font-headline-sm text-headline-sm text-primary border-l-2 border-champagne pl-space-xs">
-              Quick Links
-            </h3>
-            <ul className="flex flex-col gap-1 mt-space-xs">
-              {[
-                { label: 'Home', to: '/' },
-                { label: 'About Us', to: '/about' },
-                { label: 'Services', to: '/services' },
-                { label: 'Societies', to: '/societies' },
-                { label: 'Knowledge Centre', to: '/knowledge' },
-                { label: 'Videos', to: '/videos' },
-                { label: 'Contact', to: '/contact' },
-              ].map((link) => (
-                <li key={link.to}>
-                  <Link
-                    to={link.to}
-                    className="inline-flex items-center min-h-[36px] font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link
-                  to="/book-appointment"
-                  className="inline-flex items-center min-h-[36px] font-body-md text-body-md text-secondary font-semibold hover:underline"
-                >
-                  Book Appointment
-                </Link>
-              </li>
-            </ul>
-          </div>
+          {/* Main Grid: Mobile 2-col (Brand full, Quick Links + Practice Areas 2-col, Office full) -> Desktop 4-col */}
+          <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-2 lg:grid-cols-4 md:gap-space-xl pb-space-xl">
+            {/* Row 1 on mobile (full width): Brand Block */}
+            <div
+              style={{ transitionDelay: '0ms' }}
+              className={`col-span-2 lg:col-span-1 flex flex-col gap-space-md min-w-0 anim-reveal ${
+                isInView ? 'is-visible' : ''
+              }`}
+            >
+              <Link to="/" className="flex items-center gap-space-sm group w-fit min-h-[44px]">
+                <div className="logo-shine-wrap rounded-[8px] p-0.5 shrink-0 w-10 h-10 flex items-center justify-center bg-[#faf9f4]/10 border border-[#C59A45]/35">
+                  <SafeImage
+                    src={logoImg}
+                    alt="Puranik & Associates Logo"
+                    width={32}
+                    height={32}
+                    fit="contain"
+                    loading="lazy"
+                    className="h-8 w-8"
+                  />
+                </div>
+                <div className="flex flex-col min-w-0">
+                  <span className="font-headline-sm text-headline-sm text-[#faf9f4] font-bold leading-tight">
+                    Puranik &amp; Associates
+                  </span>
+                  <span className="font-label-sm text-[10px] uppercase tracking-widest text-[#fdcd73]">
+                    Housing Society Advisory
+                  </span>
+                </div>
+              </Link>
 
-          {/* Column 3: Practice Areas & Locations */}
-          <div className="flex flex-col gap-space-sm min-w-0">
-            <h3 className="font-headline-sm text-headline-sm text-primary border-l-2 border-champagne pl-space-xs">
-              Practice Areas &amp; Locations
-            </h3>
-            <div className="flex flex-col gap-space-xs mt-space-xs">
-              <span className="font-label-md text-label-md text-primary font-semibold uppercase tracking-wider">
-                Services
-              </span>
-              <p className="font-body-sm text-body-sm text-on-surface-variant break-words">
-                Deemed Conveyance, Society Registration, Statutory Audit, Bylaw Drafting, Redevelopment Legal Advisory, Dispute Redressal.
+              <p className="font-body-md text-body-md text-[#f5f4ef]/80 break-words">
+                Premier legal governance, statutory compliance, deemed conveyance, and administrative advisory tailored for cooperative housing societies.
               </p>
-            </div>
-            <div className="flex flex-col gap-space-xs mt-space-sm">
-              <span className="font-label-md text-label-md text-primary font-semibold uppercase tracking-wider">
-                Operational Hubs
-              </span>
-              <div className="flex flex-wrap gap-space-xs">
-                {['Thane', 'Mumbai', 'Navi Mumbai'].map((hub) => (
+
+              {/* Trust Badges Row */}
+              <div className="flex flex-wrap gap-1.5">
+                {trustBadges.map((badge) => (
                   <span
-                    key={hub}
-                    className="px-space-sm py-1 rounded-[8px] bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    key={badge}
+                    className="px-2.5 py-1 rounded-[8px] bg-[#faf9f4]/[0.07] border border-[#C59A45]/30 text-[#fdcd73] font-label-sm text-[11px] font-semibold"
                   >
-                    {hub}
+                    {badge}
                   </span>
                 ))}
               </div>
+
+              {/* Social Icons (40px circular, thin champagne border, fill & lift 3px on hover) */}
+              <div className="flex items-center gap-space-sm pt-space-xs">
+                <a
+                  href="https://wa.me/919324114939"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                  className="w-10 h-10 rounded-full border border-[#C59A45]/60 bg-transparent flex items-center justify-center text-[#faf9f4] hover:bg-[#C59A45] hover:text-[#083334] hover:border-[#C59A45] hover:-translate-y-[3px] transition-all duration-250"
+                >
+                  <AnimatedIcon name="chat" animation="pop" size={18} />
+                </a>
+                <a
+                  href="https://youtube.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="YouTube Channel"
+                  className="w-10 h-10 rounded-full border border-[#C59A45]/60 bg-transparent flex items-center justify-center text-[#faf9f4] hover:bg-[#C59A45] hover:text-[#083334] hover:border-[#C59A45] hover:-translate-y-[3px] transition-all duration-250"
+                >
+                  <AnimatedIcon name="smart_display" animation="pop" size={18} />
+                </a>
+                <a
+                  href="mailto:enquiry@puranikassociates.com"
+                  aria-label="Email Address"
+                  className="w-10 h-10 rounded-full border border-[#C59A45]/60 bg-transparent flex items-center justify-center text-[#faf9f4] hover:bg-[#C59A45] hover:text-[#083334] hover:border-[#C59A45] hover:-translate-y-[3px] transition-all duration-250"
+                >
+                  <AnimatedIcon name="mail" animation="pop" size={18} />
+                </a>
+              </div>
+            </div>
+
+            {/* Row 2 Left on mobile: Quick Links */}
+            <div
+              style={{ transitionDelay: '60ms' }}
+              className={`col-span-1 flex flex-col gap-space-sm min-w-0 anim-reveal ${
+                isInView ? 'is-visible' : ''
+              }`}
+            >
+              <div>
+                <h3 className="font-label-lg text-[13px] uppercase tracking-[0.12em] text-[#fdcd73] font-bold">
+                  Quick Links
+                </h3>
+                <div className="w-6 h-[2px] bg-[#C59A45] mt-1.5" />
+              </div>
+
+              <ul className="flex flex-col mt-space-xs">
+                {quickLinks.map((link) => (
+                  <li key={link.to}>
+                    <Link
+                      to={link.to}
+                      className={`group inline-flex items-center gap-1.5 min-h-[44px] font-body-md text-body-md transition-transform duration-200 hover:translate-x-1 ${
+                        link.highlight
+                          ? 'text-[#fdcd73] font-semibold'
+                          : 'text-[#f5f4ef]/90 hover:text-[#fdcd73]'
+                      }`}
+                    >
+                      <AnimatedIcon
+                        name="chevron_right"
+                        animation="slide"
+                        size={14}
+                        className="text-[#C59A45] shrink-0"
+                      />
+                      <span className="footer-link-text break-words">{link.label}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Row 2 Right on mobile: Practice Areas & Locations */}
+            <div
+              style={{ transitionDelay: '120ms' }}
+              className={`col-span-1 flex flex-col gap-space-sm min-w-0 anim-reveal ${
+                isInView ? 'is-visible' : ''
+              }`}
+            >
+              <div>
+                <h3 className="font-label-lg text-[13px] uppercase tracking-[0.12em] text-[#fdcd73] font-bold">
+                  Practice Areas
+                </h3>
+                <div className="w-6 h-[2px] bg-[#C59A45] mt-1.5" />
+              </div>
+
+              <div className="flex flex-col gap-space-xs mt-space-xs min-w-0">
+                <span className="font-label-sm text-label-sm text-[#fdcd73]/90 font-semibold uppercase tracking-wider">
+                  Services
+                </span>
+                <p className="font-body-sm text-body-sm text-[#f5f4ef]/80 leading-relaxed break-words">
+                  Deemed Conveyance, Society Registration, Statutory Audit, Bylaw Drafting, Redevelopment Legal Advisory, Dispute Redressal.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-space-xs mt-space-sm min-w-0">
+                <span className="font-label-sm text-label-sm text-[#fdcd73]/90 font-semibold uppercase tracking-wider">
+                  Operational Hubs
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {hubChips.map((hub) => (
+                    <span
+                      key={hub}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[8px] bg-[#faf9f4]/[0.08] border border-[#C59A45]/30 text-[#f5f4ef] font-label-sm text-[11px]"
+                    >
+                      <AnimatedIcon
+                        name="pin_drop"
+                        animation="lift"
+                        size={12}
+                        className="text-[#fdcd73]"
+                      />
+                      <span>{hub}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Row 3 on mobile (full width): Registered Office Card */}
+            <div
+              style={{ transitionDelay: '180ms' }}
+              className={`col-span-2 lg:col-span-1 flex flex-col gap-space-sm min-w-0 anim-reveal ${
+                isInView ? 'is-visible' : ''
+              }`}
+            >
+              <div>
+                <h3 className="font-label-lg text-[13px] uppercase tracking-[0.12em] text-[#fdcd73] font-bold">
+                  Registered Office
+                </h3>
+                <div className="w-6 h-[2px] bg-[#C59A45] mt-1.5" />
+              </div>
+
+              <address className="not-italic rounded-[12px] bg-[#faf9f4]/[0.06] border border-[#C59A45]/25 p-space-md flex flex-col gap-space-sm mt-space-xs min-w-0">
+                <div className="group flex items-start gap-2.5 min-w-0">
+                  <span className="w-8 h-8 rounded-[8px] bg-[#C59A45]/20 text-[#fdcd73] flex items-center justify-center shrink-0 mt-0.5">
+                    <AnimatedIcon name="location_on" animation="pop" size={16} />
+                  </span>
+                  <p className="font-body-sm text-body-sm text-[#f5f4ef]/85 break-words min-w-0">
+                    Nilgiri Upvan CHS, Gawandbaug, Near Upvan Lake, Thane West - 400610, Maharashtra, India
+                  </p>
+                </div>
+
+                <a
+                  href="tel:+919324114939"
+                  className="group flex items-center gap-2.5 min-h-[44px] font-body-md text-body-md text-[#f5f4ef]/90 hover:text-[#fdcd73] transition-colors min-w-0"
+                >
+                  <span className="w-8 h-8 rounded-[8px] bg-[#C59A45]/20 text-[#fdcd73] flex items-center justify-center shrink-0">
+                    <AnimatedIcon name="call" animation="pop" size={16} />
+                  </span>
+                  <span className="footer-link-text">+91 93241 14939</span>
+                </a>
+
+                <a
+                  href="mailto:enquiry@puranikassociates.com"
+                  className="group flex items-center gap-2.5 min-h-[44px] font-body-sm text-body-sm text-[#f5f4ef]/90 hover:text-[#fdcd73] transition-colors min-w-0"
+                >
+                  <span className="w-8 h-8 rounded-[8px] bg-[#C59A45]/20 text-[#fdcd73] flex items-center justify-center shrink-0">
+                    <AnimatedIcon name="mail" animation="pop" size={16} />
+                  </span>
+                  <span className="footer-link-text break-all">enquiry@puranikassociates.com</span>
+                </a>
+
+                <div className="flex items-center gap-2.5 font-body-sm text-body-sm text-[#f5f4ef]/80 min-w-0">
+                  <span className="w-8 h-8 rounded-[8px] bg-[#C59A45]/20 text-[#fdcd73] flex items-center justify-center shrink-0">
+                    <AnimatedIcon name="schedule" animation="clock" size={16} isVisible={isInView} />
+                  </span>
+                  <span className="break-words">Mon – Sat: 10:00 AM – 7:00 PM</span>
+                </div>
+              </address>
             </div>
           </div>
 
-          {/* Column 4: Registered Office */}
-          <div className="flex flex-col gap-space-sm min-w-0">
-            <h3 className="font-headline-sm text-headline-sm text-primary border-l-2 border-champagne pl-space-xs">
-              Registered Office
-            </h3>
-            <address className="not-italic flex flex-col gap-space-sm mt-space-xs">
-              <div className="group flex items-start gap-space-xs">
-                <AnimatedIcon
-                  name="location_on"
-                  animation="pop"
-                  size={20}
-                  className="text-secondary mt-0.5 shrink-0"
-                />
-                <p className="font-body-md text-body-md text-on-surface-variant break-words">
-                  Nilgiri Upvan CHS, Gawandbaug, Near Upvan Lake, Thane West - 400610, Maharashtra, India
-                </p>
-              </div>
-              <a
-                href="tel:+919324114939"
-                className="group flex items-center gap-space-xs font-body-md text-body-md text-on-surface-variant hover:text-primary min-h-[44px]"
-              >
-                <AnimatedIcon
-                  name="call"
-                  animation="pop"
-                  size={20}
-                  className="text-secondary shrink-0"
-                />
-                <span>+91 93241 14939</span>
-              </a>
-              <a
-                href="mailto:enquiry@puranikassociates.com"
-                className="group flex items-center gap-space-xs font-body-md text-body-md text-on-surface-variant hover:text-primary break-all min-h-[44px]"
-              >
-                <AnimatedIcon
-                  name="mail"
-                  animation="pop"
-                  size={20}
-                  className="text-secondary shrink-0"
-                />
-                <span>enquiry@puranikassociates.com</span>
-              </a>
-            </address>
+          {/* Row 4: Hairline champagne divider + Copyright & Legal Links */}
+          <div className="pt-space-md border-t border-[#C59A45]/25 flex flex-col md:flex-row items-center justify-between gap-space-sm text-[#f5f4ef]/75 font-body-sm text-body-sm text-center md:text-left">
+            <p>© 2025 Puranik &amp; Associates. All statutory rights reserved.</p>
+            <div className="flex flex-wrap items-center justify-center gap-space-md">
+              {[
+                { label: 'Privacy Policy', to: '/privacy-policy' },
+                { label: 'Terms of Service', to: '/terms-of-service' },
+                { label: 'Statutory Disclaimer', to: '/statutory-disclaimer' },
+              ].map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="group inline-flex items-center min-h-[44px] px-1 hover:text-[#fdcd73] transition-colors"
+                >
+                  <span className="footer-link-text">{item.label}</span>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
+      </footer>
 
-        {/* Bottom Legal Row */}
-        <div className="pt-space-md flex flex-col md:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-body-sm text-body-sm text-center md:text-left">
-          <p>© 2025 Puranik &amp; Associates. All statutory rights reserved.</p>
-          <div className="flex flex-wrap items-center justify-center gap-space-md">
-            <Link to="/privacy-policy" className="hover:text-primary transition-colors py-1">
-              Privacy Policy
-            </Link>
-            <Link to="/terms-of-service" className="hover:text-primary transition-colors py-1">
-              Terms of Service
-            </Link>
-            <Link to="/statutory-disclaimer" className="hover:text-primary transition-colors py-1">
-              Statutory Disclaimer
-            </Link>
-          </div>
-        </div>
-      </div>
-    </footer>
+      {/* Floating Circular Back-to-Top Button */}
+      {showBackToTop && (
+        <button
+          type="button"
+          onClick={scrollToTop}
+          aria-label="Back to top"
+          className="fixed bottom-20 right-4 md:bottom-24 md:right-6 z-40 w-11 h-11 rounded-full bg-[#C59A45] hover:bg-[#fdcd73] text-[#083334] shadow-lg border border-[#faf9f4]/30 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
+        >
+          <AnimatedIcon name="arrow_upward" animation="lift" size={20} />
+        </button>
+      )}
+    </>
   );
 }
