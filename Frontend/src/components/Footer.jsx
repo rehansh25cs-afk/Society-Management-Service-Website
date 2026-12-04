@@ -10,10 +10,10 @@ const quickLinks = [
   { label: 'About Us', to: '/about' },
   { label: 'Services', to: '/services' },
   { label: 'Societies', to: '/societies' },
-  { label: 'Knowledge Centre', to: '/knowledge' },
+  { label: 'Knowledge Centre', mobileLabel: 'Knowledge', to: '/knowledge' },
   { label: 'Videos', to: '/videos' },
   { label: 'Contact', to: '/contact' },
-  { label: 'Book Appointment', to: '/book-appointment', highlight: true },
+  { label: 'Book Appointment', mobileLabel: 'Book Now', to: '/book-appointment', highlight: true },
 ];
 
 const trustBadges = [
@@ -23,6 +23,15 @@ const trustBadges = [
 ];
 
 const hubChips = ['Thane', 'Mumbai', 'Navi Mumbai'];
+
+const mobilePracticeAreas = [
+  'Deemed Conveyance',
+  'Society Registration',
+  'Statutory Audit',
+  'Bylaw Drafting',
+  'Redevelopment Advisory',
+  'Dispute Redressal',
+];
 
 export default function Footer() {
   const [footerRef, isInView] = useInView({ threshold: 0.08 });
@@ -46,7 +55,7 @@ export default function Footer() {
     <>
       <footer
         ref={footerRef}
-        className="relative w-full bg-[#083334] text-[#f5f4ef] border-t-[3px] border-[#C59A45] pt-space-lg pb-24 md:pb-space-lg overflow-hidden"
+        className="footer-root relative w-full bg-[#083334] text-[#f5f4ef] border-t-[3px] border-[#C59A45] pt-space-lg pb-24 md:pb-space-lg overflow-hidden"
       >
         {/* Subtle champagne gradient glow in top corner */}
         <div
@@ -60,7 +69,7 @@ export default function Footer() {
 
         <div className="relative z-10 max-w-[1360px] mx-auto px-gutter-mobile sm:px-gutter">
           {/* Pre-footer CTA Strip (rounded 16px) */}
-          <div className="rounded-[16px] bg-[#faf9f4]/[0.07] border border-[#C59A45]/35 px-space-md py-space-md sm:px-space-lg mb-space-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+          <div className="footer-cta-strip rounded-[16px] bg-[#faf9f4]/[0.07] border border-[#C59A45]/35 px-space-md py-space-md sm:px-space-lg mb-space-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
             <div className="flex flex-col gap-0.5 min-w-0">
               <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#fdcd73] font-semibold">
                 Immediate Advisory Desk
@@ -89,12 +98,12 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Main Grid: Mobile 2-col (Brand full, Quick Links + Practice Areas 2-col, Office full) -> Desktop 4-col */}
-          <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-2 lg:grid-cols-4 md:gap-space-xl pb-space-xl">
+          {/* Main Grid: Mobile (Brand full, Quick Links + Practice Areas side-by-side, Office full) -> Tablet 2-col -> Desktop 4-col */}
+          <div className="footer-main-grid grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-2 lg:grid-cols-4 md:gap-space-xl pb-space-xl">
             {/* Row 1 on mobile (full width): Brand Block */}
             <div
               style={{ transitionDelay: '0ms' }}
-              className={`col-span-2 lg:col-span-1 flex flex-col gap-space-md min-w-0 anim-reveal ${
+              className={`footer-full-col col-span-2 lg:col-span-1 flex flex-col gap-space-md min-w-0 anim-reveal ${
                 isInView ? 'is-visible' : ''
               }`}
             >
@@ -169,25 +178,25 @@ export default function Footer() {
             {/* Row 2 Left on mobile: Quick Links */}
             <div
               style={{ transitionDelay: '60ms' }}
-              className={`col-span-1 flex flex-col gap-space-sm min-w-0 anim-reveal ${
+              className={`footer-quick-links-col col-span-1 flex flex-col gap-space-sm min-w-0 anim-reveal ${
                 isInView ? 'is-visible' : ''
               }`}
             >
               <div>
-                <h3 className="font-label-lg text-[13px] uppercase tracking-[0.12em] text-[#fdcd73] font-bold">
+                <h3 className="footer-col-heading font-label-lg text-[13px] uppercase tracking-[0.12em] text-[#fdcd73] font-bold">
                   Quick Links
                 </h3>
                 <div className="w-6 h-[2px] bg-[#C59A45] mt-1.5" />
               </div>
 
-              <ul className="flex flex-col mt-space-xs">
+              <ul className="footer-quick-links-list mt-space-xs min-w-0">
                 {quickLinks.map((link) => (
-                  <li key={link.to}>
+                  <li key={link.to} className="min-w-0">
                     <Link
                       to={link.to}
-                      className={`group inline-flex items-center gap-1.5 min-h-[44px] font-body-md text-body-md transition-transform duration-200 hover:translate-x-1 ${
+                      className={`footer-quick-link group inline-flex items-center gap-1.5 min-h-[44px] min-w-0 max-w-full font-body-md text-body-md transition-transform duration-200 hover:translate-x-1 ${
                         link.highlight
-                          ? 'text-[#fdcd73] font-semibold'
+                          ? 'text-[#f5f4ef]/90 hover:text-[#fdcd73] md:text-[#fdcd73] md:font-semibold'
                           : 'text-[#f5f4ef]/90 hover:text-[#fdcd73]'
                       }`}
                     >
@@ -195,9 +204,18 @@ export default function Footer() {
                         name="chevron_right"
                         animation="slide"
                         size={14}
-                        className="text-[#C59A45] shrink-0"
+                        className="footer-chevron text-[#C59A45] shrink-0"
                       />
-                      <span className="footer-link-text break-words">{link.label}</span>
+                      <span className="footer-link-text md:break-words min-w-0">
+                        {link.mobileLabel ? (
+                          <>
+                            <span className="hidden md:inline">{link.label}</span>
+                            <span className="md:hidden">{link.mobileLabel}</span>
+                          </>
+                        ) : (
+                          link.label
+                        )}
+                      </span>
                     </Link>
                   </li>
                 ))}
@@ -207,18 +225,53 @@ export default function Footer() {
             {/* Row 2 Right on mobile: Practice Areas & Locations */}
             <div
               style={{ transitionDelay: '120ms' }}
-              className={`col-span-1 flex flex-col gap-space-sm min-w-0 anim-reveal ${
+              className={`footer-practice-col col-span-1 flex flex-col gap-space-sm min-w-0 anim-reveal ${
                 isInView ? 'is-visible' : ''
               }`}
             >
               <div>
-                <h3 className="font-label-lg text-[13px] uppercase tracking-[0.12em] text-[#fdcd73] font-bold">
-                  Practice Areas
+                <h3 className="footer-col-heading font-label-lg text-[13px] uppercase tracking-[0.12em] text-[#fdcd73] font-bold">
+                  <span className="hidden md:inline">Practice Areas</span>
+                  <span className="md:hidden">Practice Areas &amp; Locations</span>
                 </h3>
                 <div className="w-6 h-[2px] bg-[#C59A45] mt-1.5" />
               </div>
 
-              <div className="flex flex-col gap-space-xs mt-space-xs min-w-0">
+              {/* Mobile-only compact single-column list + Operational Hubs chips */}
+              <div className="flex flex-col gap-2.5 mt-space-xs min-w-0 md:hidden">
+                <ul className="footer-practice-list min-w-0">
+                  {mobilePracticeAreas.map((area) => (
+                    <li key={area} className="footer-practice-item min-w-0">
+                      <AnimatedIcon
+                        name="chevron_right"
+                        animation="slide"
+                        size={12}
+                        className="footer-chevron text-[#C59A45] shrink-0 mt-[2px]"
+                      />
+                      <span className="footer-practice-text min-w-0">{area}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex flex-wrap gap-1 pt-0.5 min-w-0">
+                  {hubChips.map((hub) => (
+                    <span
+                      key={hub}
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[8px] bg-[#faf9f4]/[0.08] border border-[#C59A45]/30 text-[#f5f4ef] font-label-sm text-[10.5px]"
+                    >
+                      <AnimatedIcon
+                        name="pin_drop"
+                        animation="lift"
+                        size={11}
+                        className="text-[#fdcd73]"
+                      />
+                      <span>{hub}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Tablet & Desktop (768px+): unchanged */}
+              <div className="hidden md:flex flex-col gap-space-xs mt-space-xs min-w-0">
                 <span className="font-label-sm text-label-sm text-[#fdcd73]/90 font-semibold uppercase tracking-wider">
                   Services
                 </span>
@@ -227,7 +280,7 @@ export default function Footer() {
                 </p>
               </div>
 
-              <div className="flex flex-col gap-space-xs mt-space-sm min-w-0">
+              <div className="hidden md:flex flex-col gap-space-xs mt-space-sm min-w-0">
                 <span className="font-label-sm text-label-sm text-[#fdcd73]/90 font-semibold uppercase tracking-wider">
                   Operational Hubs
                 </span>
@@ -253,7 +306,7 @@ export default function Footer() {
             {/* Row 3 on mobile (full width): Registered Office Card */}
             <div
               style={{ transitionDelay: '180ms' }}
-              className={`col-span-2 lg:col-span-1 flex flex-col gap-space-sm min-w-0 anim-reveal ${
+              className={`footer-full-col col-span-2 lg:col-span-1 flex flex-col gap-space-sm min-w-0 anim-reveal ${
                 isInView ? 'is-visible' : ''
               }`}
             >

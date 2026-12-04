@@ -101,13 +101,6 @@ export default function Navbar() {
               <span>Book Appointment</span>
             </Link>
 
-            <div
-              className="hidden sm:flex w-10 h-10 rounded-full bg-primary items-center justify-center shrink-0"
-              aria-hidden="true"
-            >
-              <AnimatedIcon name="person" size={18} className="text-on-primary" />
-            </div>
-
             {/* Mobile / Tablet Hamburger Button */}
             <button
               type="button"
